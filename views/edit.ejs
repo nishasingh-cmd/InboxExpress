@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+     <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #e9efff);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 0.9rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            border: none;
+            background-color: #4a90e2;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            align-self: flex-start;
+        }
+
+        button:hover {
+            background-color: #357abd;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <h1>Edit Chat</h1>
+    <p>This msg was sent from <b><%= chat.from %></b> to <b><%= chat.to %></b> </p>
+    <form action="/edit/<%= chat.id %>?_method=PATCH" method="Post">
+        <label for="msg">Message : </label> <br>
+        <textarea name="msg" id="msg" rows="8" cols="50"><%= chat.msg %></textarea>
+        <br><br>
+        <button>Edit</button>
+    </form>
+</body>
+</html>

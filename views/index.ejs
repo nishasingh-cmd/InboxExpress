@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>INBOX</h1>
+    <a href="/chats/new">Send New Chat</a>
+    <% for(chat of chats) { %>
+        <div class="from">
+            <p>From : <%= chat.from %> </p>
+        </div>
+        <div class="msg">
+            <p>Message : <%= chat.msg %> </p>
+        </div>
+        <div class="to">
+            <p>To : <%= chat.to %> </p>
+        </div>
+        <form action="/edit/<%= chat.id %>" method="get">
+            <button>Edit</button>
+        </form>
+         <form action="/delete/<%= chat.id %>" method="get">
+            <button>Delete</button>
+        </form>
+    <% } %>
+</body>
+</html>
